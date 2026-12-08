@@ -3,8 +3,8 @@ import { Button, IconButton } from './button';
 import { Icon } from './icon';
 import { TEXT_ROLE } from './text-class';
 
-const CLOSE_LABEL = '关闭';
-const CANCEL_LABEL = '取消';
+const CLOSE_LABEL = 'Close';
+const CANCEL_LABEL = 'Cancel';
 
 // Initial focus: explicit opt-in first, then the first text field, then the dialog itself.
 const INITIAL_FOCUS_SELECTORS = ['[data-autofocus]', 'input, textarea'];

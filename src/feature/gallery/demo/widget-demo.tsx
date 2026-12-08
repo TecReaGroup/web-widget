@@ -32,22 +32,22 @@ export function ButtonDemo() {
   return (
     <div className="flex flex-col items-center gap-6">
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Button tone="primary">主要操作</Button>
-        <Button>次要操作</Button>
-        <Button tone="sunken">下沉</Button>
-        <Button tone="ghost">幽灵</Button>
-        <Button tone="danger">删除</Button>
+        <Button tone="primary">Primary</Button>
+        <Button>Secondary</Button>
+        <Button tone="sunken">Sunken</Button>
+        <Button tone="ghost">Ghost</Button>
+        <Button tone="danger">Delete</Button>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Button size="sm"><Icon name="plus" />小</Button>
-        <Button size="md"><Icon name="plus" />中</Button>
-        <Button size="lg"><Icon name="plus" />大</Button>
-        <IconButton label="编辑"><Icon name="pencil" /></IconButton>
-        <IconButton label="删除" tone="quietDanger"><Icon name="trash" /></IconButton>
-        <IconButton label="更多" tone="secondary"><Icon name="ellipsis" /></IconButton>
+        <Button size="sm"><Icon name="plus" />Small</Button>
+        <Button size="md"><Icon name="plus" />Medium</Button>
+        <Button size="lg"><Icon name="plus" />Large</Button>
+        <IconButton label="Edit"><Icon name="pencil" /></IconButton>
+        <IconButton label="Delete" tone="quietDanger"><Icon name="trash" /></IconButton>
+        <IconButton label="More" tone="secondary"><Icon name="ellipsis" /></IconButton>
       </div>
       <form onSubmit={simulateSave}>
-        <SubmitButton pending={isSaving}>{isSaving ? '保存中' : '提交表单'}</SubmitButton>
+        <SubmitButton pending={isSaving}>{isSaving ? 'Saving' : 'Submit form'}</SubmitButton>
       </form>
     </div>
   );
@@ -121,12 +121,12 @@ export function SwitchDemo() {
   return (
     <div className="flex flex-col gap-4">
       <label className="flex items-center gap-3 text-sm">
-        <Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="自动播放" />
-        自动播放
+        <Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="Autoplay" />
+        Autoplay
       </label>
       <label className="flex items-center gap-3 text-sm">
-        <Switch checked={isWakeLockOn} onCheckedChange={setIsWakeLockOn} label="保持屏幕常亮" />
-        保持屏幕常亮
+        <Switch checked={isWakeLockOn} onCheckedChange={setIsWakeLockOn} label="Keep screen on" />
+        Keep screen on
       </label>
     </div>
   );
@@ -138,18 +138,18 @@ export function SegmentedControlDemo() {
   return (
     <div className="flex flex-col items-center gap-4">
       <SegmentedControl
-        label="排序"
+        label="Sort"
         value={order}
         onValueChange={setOrder}
-        options={[{ value: 'recent', label: '最近' }, { value: 'title', label: '标题' }, { value: 'size', label: '大小' }]}
+        options={[{ value: 'recent', label: 'Recent' }, { value: 'title', label: 'Title' }, { value: 'size', label: 'Size' }]}
       />
       <SegmentedControl
-        label="视图"
+        label="View"
         value={view}
         onValueChange={setView}
         options={[
-          { value: 'grid', label: <><Icon name="grid" />网格</> },
-          { value: 'list', label: <><Icon name="menu" />列表</> },
+          { value: 'grid', label: <><Icon name="grid" />Grid</> },
+          { value: 'list', label: <><Icon name="menu" />List</> },
         ]}
       />
     </div>
@@ -159,9 +159,9 @@ export function SegmentedControlDemo() {
 export function TextFieldDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      <TextField label="标题" placeholder="例如：Mudio 播放器" />
-      <TextField label="链接" type="url" placeholder="https://" />
-      <TextAreaField label="描述" rows={3} placeholder="一句话介绍" />
+      <TextField label="Title" placeholder="e.g. Mudio Player" />
+      <TextField label="Link" type="url" placeholder="https://" />
+      <TextAreaField label="Description" rows={3} placeholder="One-line introduction" />
     </div>
   );
 }
@@ -170,17 +170,17 @@ export function SearchFieldDemo() {
   const [query, setQuery] = useState('');
   return (
     <div className="w-full max-w-md space-y-3">
-      <SearchField query={query} onQueryChange={setQuery} placeholder="搜索站点、图表…" />
-      <p className={`text-center ${TEXT_ROLE.caption}`}>按 / 聚焦，Esc 清空</p>
+      <SearchField query={query} onQueryChange={setQuery} placeholder="Search sites, charts…" />
+      <p className={`text-center ${TEXT_ROLE.caption}`}>Press / to focus, Esc to clear</p>
     </div>
   );
 }
 
 export function SelectMenuDemo() {
-  const [locale, setLocale] = useState<'zh-CN' | 'en'>('zh-CN');
+  const [locale, setLocale] = useState<'zh-CN' | 'en'>('en');
   return (
     <SelectMenu
-      label="切换语言"
+      label="Switch language"
       value={locale}
       onValueChange={setLocale}
       leadingIcon={<Icon name="globe" className="text-fg-muted" />}
@@ -194,7 +194,7 @@ export function RangeSliderDemo() {
   return (
     <div className="flex w-full max-w-xs items-center gap-3">
       <Icon name="music" className="size-4 shrink-0 text-fg-muted" />
-      <RangeSlider label="音量" value={volume} max={100} onValueChange={setVolume} className="w-full text-accent" />
+      <RangeSlider label="Volume" value={volume} max={100} onValueChange={setVolume} className="w-full text-accent" />
       <span className={`w-8 shrink-0 text-right tabular-nums ${TEXT_ROLE.meta}`}>{volume}</span>
     </div>
   );
@@ -203,10 +203,10 @@ export function RangeSliderDemo() {
 export function TagDemo() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <Tag>工具</Tag>
-      <Tag tone="accent">新</Tag>
-      <Tag tone="success"><Icon name="check" />已同步</Tag>
-      <Tag tone="danger"><Icon name="alertTriangle" />失败</Tag>
+      <Tag>Tools</Tag>
+      <Tag tone="accent">New</Tag>
+      <Tag tone="success"><Icon name="check" />Synced</Tag>
+      <Tag tone="danger"><Icon name="alertTriangle" />Failed</Tag>
     </div>
   );
 }
@@ -217,36 +217,36 @@ export function ModalDemo() {
   const showToast = useToast();
   return (
     <div className="flex flex-wrap justify-center gap-2">
-      <Button tone="primary" onClick={() => setIsFormOpen(true)}>编辑站点</Button>
-      <Button tone="quietDanger" onClick={() => setIsConfirmOpen(true)}><Icon name="trash" />删除站点</Button>
+      <Button tone="primary" onClick={() => setIsFormOpen(true)}>Edit site</Button>
+      <Button tone="quietDanger" onClick={() => setIsConfirmOpen(true)}><Icon name="trash" />Delete site</Button>
 
-      <Modal open={isFormOpen} title="编辑站点" onClose={() => setIsFormOpen(false)}>
+      <Modal open={isFormOpen} title="Edit site" onClose={() => setIsFormOpen(false)}>
         <form
           className="space-y-4"
           onSubmit={event => {
             event.preventDefault();
             setIsFormOpen(false);
-            showToast('已保存');
+            showToast('Saved');
           }}
         >
-          <TextField label="标题" defaultValue="MuHub" />
-          <TextAreaField label="描述" rows={3} defaultValue="个人导航与图表中心" />
+          <TextField label="Title" defaultValue="MuHub" />
+          <TextAreaField label="Description" rows={3} defaultValue="Personal navigation and chart hub" />
           <ModalActions>
-            <Button size="lg" className="mr-auto" onClick={() => setIsFormOpen(false)}>取消</Button>
-            <SubmitButton pending={false}>保存</SubmitButton>
+            <Button size="lg" className="mr-auto" onClick={() => setIsFormOpen(false)}>Cancel</Button>
+            <SubmitButton pending={false}>Save</SubmitButton>
           </ModalActions>
         </form>
       </Modal>
 
       <ConfirmDialog
         open={isConfirmOpen}
-        title="删除站点"
-        message="确定删除「MuHub」吗？此操作无法撤销。"
-        confirmLabel="删除"
+        title="Delete site"
+        message="Delete “MuHub”? This action cannot be undone."
+        confirmLabel="Delete"
         onClose={() => setIsConfirmOpen(false)}
         onConfirm={() => {
           setIsConfirmOpen(false);
-          showToast('已删除「MuHub」');
+          showToast('Deleted “MuHub”');
         }}
       />
     </div>
@@ -257,8 +257,8 @@ export function ToastDemo() {
   const showToast = useToast();
   return (
     <div className="flex flex-wrap justify-center gap-2">
-      <Button onClick={() => showToast('已复制链接')}>复制链接</Button>
-      <Button onClick={() => showToast('已添加到歌单「通勤」')}>加入歌单</Button>
+      <Button onClick={() => showToast('Link copied')}>Copy link</Button>
+      <Button onClick={() => showToast('Added to playlist “Commute”')}>Add to playlist</Button>
     </div>
   );
 }
@@ -266,9 +266,9 @@ export function ToastDemo() {
 export function PlaceholderDemo() {
   return (
     <div className="grid w-full max-w-md gap-4">
-      <ErrorBanner>服务暂时不可用，请稍后重试</ErrorBanner>
+      <ErrorBanner>Service temporarily unavailable, please try again later</ErrorBanner>
       <div className="rounded-card border border-dashed border-line-strong">
-        <EmptyNotice>还没有站点，点击 + 添加第一个</EmptyNotice>
+        <EmptyNotice>No sites yet, click + to add the first one</EmptyNotice>
       </div>
       <div className="space-y-2">
         <SkeletonBar className="h-4 w-1/2" />
@@ -283,7 +283,7 @@ export function NavListDemo() {
   const [current, setCurrent] = useState(SAMPLE_NAV_ENTRIES[0].value);
   return (
     <div className="w-56 rounded-card border border-line bg-canvas p-3">
-      <NavList label="主导航" entries={SAMPLE_NAV_ENTRIES} currentValue={current} onSelect={setCurrent} />
+      <NavList label="Main navigation" entries={SAMPLE_NAV_ENTRIES} currentValue={current} onSelect={setCurrent} />
     </div>
   );
 }
@@ -293,12 +293,12 @@ export function SettingRowDemo() {
   const [quality, setQuality] = useState<'auto' | 'high'>('auto');
   return (
     <div className="w-full max-w-lg">
-      <SettingSection title="播放">
-        <SettingRow title="自动播放" description="打开视频后立即开始播放" control={<Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="自动播放" />} />
+      <SettingSection title="Playback">
+        <SettingRow title="Autoplay" description="Start playing immediately after opening a video" control={<Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="Autoplay" />} />
         <SettingRow
-          title="画质"
-          description="自动根据网络切换"
-          control={<SegmentedControl label="画质" value={quality} onValueChange={setQuality} options={[{ value: 'auto', label: '自动' }, { value: 'high', label: '高清' }]} />}
+          title="Quality"
+          description="Switch automatically based on network"
+          control={<SegmentedControl label="Quality" value={quality} onValueChange={setQuality} options={[{ value: 'auto', label: 'Auto' }, { value: 'high', label: 'HD' }]} />}
         />
       </SettingSection>
     </div>

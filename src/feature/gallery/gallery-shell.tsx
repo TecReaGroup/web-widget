@@ -22,13 +22,13 @@ export function GalleryShell() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-canvas text-fg">
       <header className="relative z-40 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-canvas px-4">
-        <IconButton label="目录" size="lg" aria-expanded={isIndexOpen} onClick={() => setIsIndexOpen(!isIndexOpen)} className="-ml-2 md:hidden">
+        <IconButton label="Index" size="lg" aria-expanded={isIndexOpen} onClick={() => setIsIndexOpen(!isIndexOpen)} className="-ml-2 md:hidden">
           <Icon name={isIndexOpen ? 'close' : 'menu'} />
         </IconButton>
         <a href={showcaseHref(SHOWCASES[0].slug)} className="rounded-control">
           <Brand productName=" UI" />
         </a>
-        <span className={`hidden sm:inline ${TEXT_ROLE.meta}`}>{SHOWCASES.length} 个条目</span>
+        <span className={`hidden sm:inline ${TEXT_ROLE.meta}`}>{SHOWCASES.length} entries</span>
         <div className="ml-auto">
           <ThemeSwitch />
         </div>

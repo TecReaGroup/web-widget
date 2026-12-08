@@ -16,15 +16,15 @@ export function GooeySubscribeDemo() {
   return (
     <div className="flex flex-col items-center gap-6 text-center">
       <div className="space-y-2">
-        <h3 className={TEXT_ROLE.pageTitle}>MuVision 即将上线</h3>
-        <p className={TEXT_ROLE.body}>留下邮箱，第一时间收到邀请。</p>
+        <h3 className={TEXT_ROLE.pageTitle}>MuVision is coming soon</h3>
+        <p className={TEXT_ROLE.body}>Leave your email to get an invite first.</p>
       </div>
       <GooeySubscribe
-        idleLabel="加入候补名单"
+        idleLabel="Join the waitlist"
         placeholder="you@example.com"
-        joinedLabel="已加入"
-        submitLabel="提交"
-        onJoin={email => showToast(`已登记 ${email}`)}
+        joinedLabel="Joined"
+        submitLabel="Submit"
+        onJoin={email => showToast(`Registered ${email}`)}
       />
     </div>
   );
@@ -48,10 +48,10 @@ export function MagneticDemo() {
   return (
     <div className="flex items-center gap-10">
       <Magnetic>
-        <Button tone="primary" size="lg">开始使用<Icon name="arrowRight" /></Button>
+        <Button tone="primary" size="lg">Get started<Icon name="arrowRight" /></Button>
       </Magnetic>
       <Magnetic>
-        <IconButton label="播放" tone="secondary" size="lg" className="rounded-full"><Icon name="play" /></IconButton>
+        <IconButton label="Play" tone="secondary" size="lg" className="rounded-full"><Icon name="play" /></IconButton>
       </Magnetic>
     </div>
   );
@@ -81,13 +81,13 @@ export function EqualizerBarsDemo() {
   return (
     <div className="flex w-full max-w-sm items-center gap-4 rounded-card border border-line bg-surface p-4 shadow-rest">
       <div className="flex size-12 shrink-0 items-center justify-center rounded-control bg-accent text-on-accent">
-        <EqualizerBars isPlaying={isPlaying} label={isPlaying ? '正在播放' : '已暂停'} />
+        <EqualizerBars isPlaying={isPlaying} label={isPlaying ? 'Now playing' : 'Paused'} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={TEXT_ROLE.cardTitle}>晚风</p>
-        <p className={TEXT_ROLE.meta}>Mudio · 通勤歌单</p>
+        <p className={TEXT_ROLE.cardTitle}>Evening Breeze</p>
+        <p className={TEXT_ROLE.meta}>Mudio · Commute playlist</p>
       </div>
-      <IconButton label={isPlaying ? '暂停' : '播放'} tone="secondary" onClick={() => setIsPlaying(!isPlaying)}>
+      <IconButton label={isPlaying ? 'Pause' : 'Play'} tone="secondary" onClick={() => setIsPlaying(!isPlaying)}>
         <Icon name={isPlaying ? 'pause' : 'play'} />
       </IconButton>
     </div>

@@ -19,24 +19,24 @@ export function CodeView({ sourcePaths }: { sourcePaths: readonly string[] }) {
   async function copySource() {
     try {
       await navigator.clipboard.writeText(source);
-      showToast(`已复制 ${activePath}`);
+      showToast(`Copied ${activePath}`);
     } catch (error) {
       log('warn', 'Gallery', 'Copy source failed', serializeError(error));
-      showToast('复制失败，请手动选择代码');
+      showToast('Copy failed, please select the code manually');
     }
   }
 
   return (
     <div className="overflow-hidden rounded-card border border-line bg-surface-sunken">
       <div className="flex items-center justify-between gap-3 border-b border-line px-2 py-1.5">
-        <div role="tablist" aria-label="源文件" className="flex min-w-0 gap-1 overflow-x-auto">
+        <div role="tablist" aria-label="Source files" className="flex min-w-0 gap-1 overflow-x-auto">
           {sourcePaths.map(path => (
             <button key={path} type="button" role="tab" aria-selected={path === activePath} onClick={() => setActivePath(path)} className={FILE_TAB_CLASS}>
               {path.slice(path.lastIndexOf('/') + 1)}
             </button>
           ))}
         </div>
-        <IconButton label="复制代码" size="sm" onClick={copySource}>
+        <IconButton label="Copy code" size="sm" onClick={copySource}>
           <Icon name="copy" />
         </IconButton>
       </div>

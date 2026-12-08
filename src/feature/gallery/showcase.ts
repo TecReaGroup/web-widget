@@ -5,9 +5,9 @@ export type ShowcaseCategory = 'widget' | 'page' | 'interaction';
 export const SHOWCASE_CATEGORY_ORDER: readonly ShowcaseCategory[] = ['widget', 'page', 'interaction'];
 
 export const SHOWCASE_CATEGORY_LABEL: Record<ShowcaseCategory, string> = {
-  widget: '组件',
-  page: '页面',
-  interaction: '交互动效',
+  widget: 'Widgets',
+  page: 'Pages',
+  interaction: 'Interactions',
 };
 
 /** One gallery entry: a live demo plus the library files it is built from. */

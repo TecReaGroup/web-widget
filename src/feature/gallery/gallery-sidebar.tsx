@@ -27,21 +27,21 @@ export function GallerySidebar({ currentSlug, onNavigate }: GallerySidebarProps)
         <input
           type="search"
           value={filter}
-          aria-label="筛选"
-          placeholder="筛选"
+          aria-label="Filter"
+          placeholder="Filter"
           onChange={event => setFilter(event.target.value)}
           className={`${SEARCH_FIELD_CLASS} h-9 pl-9 text-xs`}
         />
       </div>
-      <nav {...scrollbar} aria-label="画廊目录" className="scrollbar-subtle min-h-0 flex-1 space-y-6 overflow-y-auto px-3">
+      <nav {...scrollbar} aria-label="Gallery index" className="scrollbar-subtle min-h-0 flex-1 space-y-4 overflow-y-auto px-3">
         {SHOWCASE_CATEGORY_ORDER.map(category => {
           const entries = matchingShowcases.filter(showcase => showcase.category === category);
           if (entries.length === 0) return null;
           return (
-            <section key={category} className="space-y-1">
-              <h2 className={`flex items-center justify-between px-3 pb-1 ${TEXT_ROLE.panelTitle}`}>
+            <section key={category} className="space-y-0.5 border-t border-line pt-4 first:border-t-0 first:pt-0">
+              <h2 className={`flex h-7 items-center justify-between px-3 ${TEXT_ROLE.navGroupTitle}`}>
                 {SHOWCASE_CATEGORY_LABEL[category]}
-                <span className={TEXT_ROLE.caption}>{entries.length}</span>
+                <span className="rounded-full bg-hover px-1.5 text-caption tracking-normal text-fg-subtle tabular-nums">{entries.length}</span>
               </h2>
               {entries.map(showcase => (
                 <a
@@ -57,7 +57,7 @@ export function GallerySidebar({ currentSlug, onNavigate }: GallerySidebarProps)
             </section>
           );
         })}
-        {matchingShowcases.length === 0 && <p className={`px-3 ${TEXT_ROLE.meta}`}>没有匹配的条目</p>}
+        {matchingShowcases.length === 0 && <p className={`px-3 ${TEXT_ROLE.meta}`}>No matching entries</p>}
       </nav>
     </div>
   );

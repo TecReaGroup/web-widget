@@ -9,6 +9,8 @@ export const TEXT_ROLE = {
   dialogTitle: 'text-base font-semibold text-fg',
   sectionTitle: 'text-sm font-semibold text-fg',
   panelTitle: 'text-xs font-semibold text-fg-muted',
+  // Group label above nav rows; uppercase + tracking so it never reads as another row.
+  navGroupTitle: 'text-[0.6875rem] font-semibold tracking-[0.08em] text-fg-subtle uppercase',
   cardTitle: 'truncate text-[0.9375rem] font-medium text-fg',
   // Fixed 20px lines so a two-line clamp has a predictable height for skeletons.
   cardDescription: 'line-clamp-2 text-sm leading-5 break-words text-fg-muted',

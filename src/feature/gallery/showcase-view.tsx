@@ -11,13 +11,13 @@ type ShowcaseTab = 'preview' | 'code';
 type PreviewViewport = 'desktop' | 'mobile';
 
 const SHOWCASE_TAB_OPTIONS = [
-  { value: 'preview', label: <><Icon name="eye" />预览</> },
-  { value: 'code', label: <><Icon name="code" />代码</> },
+  { value: 'preview', label: <><Icon name="eye" />Preview</> },
+  { value: 'code', label: <><Icon name="code" />Code</> },
 ] as const;
 
 const VIEWPORT_OPTIONS = [
-  { value: 'desktop', label: <><Icon name="desktop" />桌面</> },
-  { value: 'mobile', label: <><Icon name="mobile" />手机</> },
+  { value: 'desktop', label: <><Icon name="desktop" />Desktop</> },
+  { value: 'mobile', label: <><Icon name="mobile" />Mobile</> },
 ] as const;
 
 // Widgets and interactions float centered on a dotted stage; pages fill a fixed-height frame edge to edge.
@@ -49,12 +49,12 @@ export function ShowcaseView({ showcase }: { showcase: Showcase }) {
       </header>
 
       <div className="flex flex-wrap items-center gap-2">
-        <SegmentedControl label="展示方式" options={SHOWCASE_TAB_OPTIONS} value={tab} onValueChange={setTab} />
+        <SegmentedControl label="Display mode" options={SHOWCASE_TAB_OPTIONS} value={tab} onValueChange={setTab} />
         {tab === 'preview' && showcase.category === 'page' && (
-          <SegmentedControl label="预览宽度" options={VIEWPORT_OPTIONS} value={viewport} onValueChange={setViewport} />
+          <SegmentedControl label="Preview width" options={VIEWPORT_OPTIONS} value={viewport} onValueChange={setViewport} />
         )}
         {tab === 'preview' && (
-          <IconButton label="重播" className="ml-auto" onClick={() => setReplayCount(count => count + 1)}>
+          <IconButton label="Replay" className="ml-auto" onClick={() => setReplayCount(count => count + 1)}>
             <Icon name="replay" />
           </IconButton>
         )}

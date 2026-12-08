@@ -16,7 +16,7 @@ import { SAMPLE_NAV_ENTRIES, SAMPLE_SITES, type SampleNavValue } from './sample-
 import { SiteCardGrid } from './widget-demo';
 
 const SIMULATED_LOGIN_MS = 1200;
-const ALL_CATEGORY = '全部';
+const ALL_CATEGORY = 'All';
 
 export function BrowsePageDemo() {
   const [currentNav, setCurrentNav] = useState<SampleNavValue>('home');
@@ -30,26 +30,26 @@ export function BrowsePageDemo() {
   return (
     <BrowseLayout
       productName="Hub"
-      navLabel="主导航"
+      navLabel="Main navigation"
       navEntries={SAMPLE_NAV_ENTRIES}
       currentNav={currentNav}
       onNavigate={setCurrentNav}
-      search={<SearchField query={query} onQueryChange={setQuery} placeholder="搜索站点" />}
-      actions={<IconButton label="添加" tone="sunken" size="lg"><Icon name="plus" /></IconButton>}
+      search={<SearchField query={query} onQueryChange={setQuery} placeholder="Search sites" />}
+      actions={<IconButton label="Add" tone="sunken" size="lg"><Icon name="plus" /></IconButton>}
     >
       <PageHeader
-        title="站点"
-        subtitle={`${visibleSites.length} 个站点`}
+        title="Sites"
+        subtitle={`${visibleSites.length} sites`}
         toolbar={(
           <SegmentedControl
-            label="分类"
+            label="Category"
             value={category}
             onValueChange={setCategory}
             options={categories.map(name => ({ value: name, label: name }))}
           />
         )}
       />
-      {visibleSites.length > 0 ? <SiteCardGrid sites={visibleSites} /> : <EmptyNotice>没有匹配的站点</EmptyNotice>}
+      {visibleSites.length > 0 ? <SiteCardGrid sites={visibleSites} /> : <EmptyNotice>No matching sites</EmptyNotice>}
     </BrowseLayout>
   );
 }
@@ -66,14 +66,14 @@ export function LoginPageDemo() {
   return (
     <LoginLayout
       productName="Sheet"
-      title="欢迎回来"
-      subtitle="登录以同步你的乐谱与歌单。"
-      actions={<IconButton label="切换语言"><Icon name="globe" /></IconButton>}
+      title="Welcome back"
+      subtitle="Sign in to sync your sheet music and playlists."
+      actions={<IconButton label="Switch language"><Icon name="globe" /></IconButton>}
     >
       <form onSubmit={simulateSignIn} className="space-y-4">
-        <TextField label="账号" autoComplete="username" placeholder="用户名或邮箱" />
-        <TextField label="密码" type="password" autoComplete="current-password" placeholder="至少 8 位" />
-        <SubmitButton pending={isSigningIn} className="mt-2 w-full">登录</SubmitButton>
+        <TextField label="Account" autoComplete="username" placeholder="Username or email" />
+        <TextField label="Password" type="password" autoComplete="current-password" placeholder="At least 8 characters" />
+        <SubmitButton pending={isSigningIn} className="mt-2 w-full">Sign in</SubmitButton>
       </form>
     </LoginLayout>
   );
@@ -82,39 +82,39 @@ export function LoginPageDemo() {
 type SettingSectionValue = 'general' | 'playback' | 'library';
 
 const SETTING_SECTIONS = [
-  { value: 'general', icon: 'sliders', label: '通用' },
-  { value: 'playback', icon: 'play', label: '播放' },
-  { value: 'library', icon: 'folder', label: '资料库' },
+  { value: 'general', icon: 'sliders', label: 'General' },
+  { value: 'playback', icon: 'play', label: 'Playback' },
+  { value: 'library', icon: 'folder', label: 'Library' },
 ] as const;
 
 export function SettingPageDemo() {
   const [section, setSection] = useState<SettingSectionValue>('general');
-  const [language, setLanguage] = useState<'zh-CN' | 'en'>('zh-CN');
+  const [language, setLanguage] = useState<'zh-CN' | 'en'>('en');
   const [isLaunchOnLoginOn, setIsLaunchOnLoginOn] = useState(false);
   const [isAutoplayOn, setIsAutoplayOn] = useState(true);
   const [volume, setVolume] = useState(70);
 
   return (
-    <SettingLayout title="设置" navLabel="设置分区" sections={SETTING_SECTIONS} currentSection={section} onSelectSection={setSection}>
+    <SettingLayout title="Settings" navLabel="Setting sections" sections={SETTING_SECTIONS} currentSection={section} onSelectSection={setSection}>
       {section === 'general' && (
-        <SettingSection title="通用">
+        <SettingSection title="General">
           <SettingRow
-            title="界面语言"
-            control={<SegmentedControl label="界面语言" value={language} onValueChange={setLanguage} options={[{ value: 'zh-CN', label: '中文' }, { value: 'en', label: 'English' }]} />}
+            title="Interface language"
+            control={<SegmentedControl label="Interface language" value={language} onValueChange={setLanguage} options={[{ value: 'zh-CN', label: '中文' }, { value: 'en', label: 'English' }]} />}
           />
-          <SettingRow title="开机启动" description="登录系统后在托盘中运行" control={<Switch checked={isLaunchOnLoginOn} onCheckedChange={setIsLaunchOnLoginOn} label="开机启动" />} />
+          <SettingRow title="Launch at login" description="Run in the tray after signing in to the system" control={<Switch checked={isLaunchOnLoginOn} onCheckedChange={setIsLaunchOnLoginOn} label="Launch at login" />} />
         </SettingSection>
       )}
       {section === 'playback' && (
-        <SettingSection title="播放">
-          <SettingRow title="自动播放" description="打开后立即开始播放" control={<Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="自动播放" />} />
-          <SettingRow title="默认音量" control={<RangeSlider label="默认音量" value={volume} max={100} onValueChange={setVolume} className="w-36 text-accent" />} />
+        <SettingSection title="Playback">
+          <SettingRow title="Autoplay" description="Start playing immediately after opening" control={<Switch checked={isAutoplayOn} onCheckedChange={setIsAutoplayOn} label="Autoplay" />} />
+          <SettingRow title="Default volume" control={<RangeSlider label="Default volume" value={volume} max={100} onValueChange={setVolume} className="w-36 text-accent" />} />
         </SettingSection>
       )}
       {section === 'library' && (
-        <SettingSection title="资料库">
-          <SettingRow title="D:\Music" description="1,204 个文件" control={<IconButton label="移除文件夹" tone="quietDanger"><Icon name="trash" /></IconButton>} />
-          <SettingRow title="D:\Video" description="318 个文件" control={<IconButton label="移除文件夹" tone="quietDanger"><Icon name="trash" /></IconButton>} />
+        <SettingSection title="Library">
+          <SettingRow title="D:\Music" description="1,204 files" control={<IconButton label="Remove folder" tone="quietDanger"><Icon name="trash" /></IconButton>} />
+          <SettingRow title="D:\Video" description="318 files" control={<IconButton label="Remove folder" tone="quietDanger"><Icon name="trash" /></IconButton>} />
         </SettingSection>
       )}
     </SettingLayout>

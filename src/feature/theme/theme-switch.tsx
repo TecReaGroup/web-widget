@@ -19,7 +19,7 @@ export function ThemeSwitch() {
     log('info', 'Theme', 'Theme changed', { theme: nextIsDark ? 'dark' : 'light' });
   }
 
-  const label = isDark ? '切换到浅色' : '切换到深色';
+  const label = isDark ? 'Switch to light' : 'Switch to dark';
   return (
     <IconButton label={label} size="lg" onClick={toggleTheme}>
       <Icon name={isDark ? 'sun' : 'moon'} />
