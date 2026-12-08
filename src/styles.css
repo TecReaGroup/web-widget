@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+/* Reference repos cloned for style extraction must never feed the class scanner. */
+@source not "../temp";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --scrollbar-strength {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/*
+ * Semantic design tokens. Components use only these roles (bg-surface, text-fg, shadow-rest…);
+ * raw palette values live only here. Soft roles are backgrounds; the matching strong role is the text on top.
+ */
+:root {
+  color-scheme: light;
+  /* Warm paper neutrals; the accent is a warm espresso ink, never pure black. */
+  --canvas: #f7f6f3;
+  --surface: #ffffff;
+  --surface-sunken: #eeece8;
+  --hover: rgb(41 37 33 / 0.05);
+  --fg: #26231f;
+  --fg-muted: #75706a;
+  --fg-subtle: #a8a39c;
+  --line: #e9e6e1;
+  --line-strong: #d6d2cb;
+  --accent: #2a2522;
+  --accent-hover: #433c37;
+  --accent-soft: rgb(42 37 34 / 0.08);
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --success-soft: rgb(22 163 74 / 0.1);
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: rgb(220 38 38 / 0.08);
+  --ring: rgb(42 37 34 / 0.4);
+  --overlay: rgb(30 26 23 / 0.32);
+  --dot: rgb(41 37 33 / 0.09);
+  --scrollbar-thumb: rgb(120 113 105 / 0.35);
+  --scrollbar-width: 4px;
+  --scrollbar-fade-duration: 250ms;
+  --elevation-rest: 0 1px 2px rgb(41 37 33 / 0.04);
+  --elevation-hover: 0 8px 20px -6px rgb(41 37 33 / 0.14), 0 2px 4px -2px rgb(41 37 33 / 0.06);
+  --elevation-overlay: 0 24px 48px -12px rgb(41 37 33 / 0.22), 0 4px 12px -4px rgb(41 37 33 / 0.08);
+}
+
+/* Warm dark: the same roles inverted; the accent becomes paper-white ink. */
+.dark {
+  color-scheme: dark;
+  --canvas: #161513;
+  --surface: #1f1d1b;
+  --surface-sunken: #2a2825;
+  --hover: rgb(255 250 240 / 0.06);
+  --fg: #f2efea;
+  --fg-muted: #a8a29a;
+  --fg-subtle: #6f6a63;
+  --line: #2e2b28;
+  --line-strong: #4a4540;
+  --accent: #f2efea;
+  --accent-hover: #ffffff;
+  --accent-soft: rgb(242 239 234 / 0.1);
+  --on-accent: #1d1b19;
+  --success: #4ade80;
+  --success-soft: rgb(74 222 128 / 0.12);
+  --danger: #f87171;
+  --danger-hover: #fca5a5;
+  --danger-soft: rgb(248 113 113 / 0.12);
+  --ring: rgb(242 239 234 / 0.45);
+  --overlay: rgb(0 0 0 / 0.55);
+  --dot: rgb(255 250 240 / 0.07);
+  --scrollbar-thumb: rgb(200 195 188 / 0.3);
+  --elevation-rest: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-hover: 0 8px 20px -6px rgb(0 0 0 / 0.55), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --elevation-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.65), 0 4px 12px -4px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-hover: var(--hover);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --shadow-rest: var(--elevation-rest);
+  --shadow-hover: var(--elevation-hover);
+  --shadow-overlay: var(--elevation-overlay);
+}
+
+@theme {
+  /* Inter has no CJK glyphs, so Chinese falls through to Noto Sans SC (Source Han Sans). */
+  --font-sans: "Inter Variable", "Noto Sans SC Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-caption: 0.6875rem;
+  --text-caption--line-height: 1rem;
+
+  /* Nested radii step down one tier per level so inner and outer edges stay concentric. */
+  --radius-tight: 0.375rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-dialog: 1.25rem;
+
+  /* short: color/opacity, medium: transform, long: large content fades. */
+  --transition-duration-short: 150ms;
+  --transition-duration-medium: 250ms;
+  --transition-duration-long: 400ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-in: fade-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rise-in: rise-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-equalizer: equalizer 900ms ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      filter: blur(4px);
+    }
+  }
+
+  @keyframes equalizer {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@utility scrollbar-subtle {
+  --scrollbar-strength: 0%;
+  transition: --scrollbar-strength var(--scrollbar-fade-duration) ease;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--scrollbar-thumb) var(--scrollbar-strength), transparent) transparent;
+
+  &[data-scrolling=true] {
+    --scrollbar-strength: 100%;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+      width: var(--scrollbar-width);
+      height: var(--scrollbar-width);
+    }
+
+    &::-webkit-scrollbar-button {
+      display: none;
+    }
+
+    /* Rounded containers set --scrollbar-inset to their radius so the thumb stays clear of the corners. */
+    &::-webkit-scrollbar-track {
+      margin-block: var(--scrollbar-inset, 0px);
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      --scrollbar-strength: inherit;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--scrollbar-thumb) var(--scrollbar-strength), transparent);
+    }
+  }
+}
+
+/* Quiet dotted stage behind showcased components. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    /* Controls provide their own :active feedback instead of the grey tap flash. */
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+
+  /* One keyboard focus ring everywhere; text fields use the field focus style instead. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    ::backdrop {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Native <dialog> enter/exit. Panel "pops" (opacity + small shift + scale);
+   * the backdrop only fades, since moving it would expose the page edge.
+   */
+  .modal-dialog {
+    --dialog-hidden-transform: translateY(6px) scale(0.98);
+    margin: auto;
+    max-height: calc(100dvh - 2rem);
+    opacity: 0;
+    transform: var(--dialog-hidden-transform);
+    transition-property: opacity, transform, overlay, display;
+    transition-duration: var(--transition-duration-medium);
+    transition-timing-function: var(--ease-out-expo);
+    transition-behavior: allow-discrete;
+  }
+
+  /* Below md every dialog is an edge-attached bottom sheet within thumb reach. */
+  @media (width < 48rem) {
+    .modal-dialog {
+      --dialog-hidden-transform: translateY(100%);
+      width: 100%;
+      margin: auto 0 0;
+    }
+  }
+
+  .modal-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * NOTE: no backdrop-filter here. Any value makes Chromium composite the ::backdrop as its own layer,
+   * whose first frame samples an empty (black) backdrop and flashes on open/close.
+   */
+  .modal-dialog::backdrop {
+    background-color: transparent;
+    transition-property: background-color, overlay, display;
+    transition-duration: var(--transition-duration-medium);
+    transition-behavior: allow-discrete;
+  }
+
+  .modal-dialog[open]::backdrop {
+    background-color: var(--overlay);
+  }
+
+  @starting-style {
+    .modal-dialog[open] {
+      opacity: 0;
+      transform: var(--dialog-hidden-transform);
+    }
+
+    .modal-dialog[open]::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  /* Track and thumb follow currentColor, so the slider adapts to any surface via text color. */
+  .range-slider {
+    --track-height: 4px;
+    --thumb-size: 14px;
+    appearance: none;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .range-slider::-webkit-slider-runnable-track {
+    height: var(--track-height);
+    border-radius: 9999px;
+    background: linear-gradient(to right, currentColor var(--slider-fill), var(--line-strong) var(--slider-fill));
+  }
+
+  .range-slider::-moz-range-track {
+    height: var(--track-height);
+    border-radius: 9999px;
+    background: linear-gradient(to right, currentColor var(--slider-fill), var(--line-strong) var(--slider-fill));
+  }
+
+  .range-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+    margin-top: calc((var(--track-height) - var(--thumb-size)) / 2);
+    border: 2px solid var(--surface);
+    border-radius: 9999px;
+    background: currentColor;
+    box-shadow: var(--elevation-hover);
+    transition: transform var(--transition-duration-medium) var(--ease-out-expo);
+  }
+
+  .range-slider::-moz-range-thumb {
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+    border: 2px solid var(--surface);
+    border-radius: 9999px;
+    background: currentColor;
+  }
+
+  .range-slider:active::-webkit-slider-thumb {
+    transform: scale(1.2);
+  }
+
+  /* Pointer-following glow; --spot-x/--spot-y are written by SpotlightCard on pointer move. */
+  .spotlight-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(18rem circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--accent-soft), transparent 65%);
+    opacity: 0;
+    transition: opacity var(--transition-duration-long) var(--ease-out-expo);
+    pointer-events: none;
+  }
+
+  .spotlight-surface:hover::before {
+    opacity: 1;
+  }
+}

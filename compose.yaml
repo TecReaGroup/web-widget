@@ -1,0 +1,18 @@
+name: web-template
+
+services:
+  app:
+    image: web-template-app:latest
+    container_name: web-template-app
+    hostname: web-template-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./backend/data/log:/app/backend/data/log
+    environment:
+      NODE_ENV: production
+      PORT: 8787
