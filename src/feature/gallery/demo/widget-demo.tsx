@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { Brand } from '../../../shared/ui/brand';
 import { Button, IconButton, SubmitButton } from '../../../shared/ui/button';
 import { Card, CARD_SHELL_CLASS } from '../../../shared/ui/card';
-import { Icon, ICON_NAMES } from '../../../shared/ui/icon';
+import { Icon } from '../../../shared/ui/icon';
 import { ConfirmDialog, Modal, ModalActions } from '../../../shared/ui/modal';
 import { NavList } from '../../../shared/ui/nav-list';
 import { EmptyNotice, ErrorBanner, SkeletonBar } from '../../../shared/ui/placeholder';
@@ -301,27 +300,6 @@ export function SettingRowDemo() {
           control={<SegmentedControl label="Quality" value={quality} onValueChange={setQuality} options={[{ value: 'auto', label: 'Auto' }, { value: 'high', label: 'HD' }]} />}
         />
       </SettingSection>
-    </div>
-  );
-}
-
-export function IconDemo() {
-  return (
-    <div className="grid w-full max-w-2xl grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
-      {ICON_NAMES.map(name => (
-        <div key={name} className="flex flex-col items-center gap-2 rounded-control px-2 py-3 text-fg-muted transition-colors hover:bg-hover hover:text-fg">
-          <Icon name={name} className="size-5" />
-          <span className={`max-w-full truncate ${TEXT_ROLE.caption}`}>{name}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function BrandDemo() {
-  return (
-    <div className="grid grid-cols-2 gap-x-12 gap-y-6">
-      {['Hub', 'Sheet', 'Vision', 'dio'].map(productName => <Brand key={productName} productName={productName} />)}
     </div>
   );
 }

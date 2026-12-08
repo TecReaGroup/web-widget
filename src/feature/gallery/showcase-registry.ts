@@ -9,10 +9,8 @@ import {
 } from './demo/interaction-demo';
 import { BrowsePageDemo, LoginPageDemo, SettingPageDemo } from './demo/page-demo';
 import {
-  BrandDemo,
   ButtonDemo,
   CardDemo,
-  IconDemo,
   ModalDemo,
   NavListDemo,
   PlaceholderDemo,
@@ -50,8 +48,6 @@ export const SHOWCASES: readonly Showcase[] = [
   { slug: 'placeholder', name: 'Placeholder', category: 'widget', summary: 'Empty states, error banners and skeleton bars: quiet and non-intrusive.', sourcePaths: ['shared/ui/placeholder.tsx'], Demo: PlaceholderDemo },
   { slug: 'nav-list', name: 'Nav List', category: 'widget', summary: 'Side navigation whose selected state is driven by aria-current, so semantics and visuals never drift apart.', sourcePaths: ['shared/ui/nav-list.tsx', 'shared/ui/control-class.ts'], Demo: NavListDemo },
   { slug: 'setting-row', name: 'Setting Row', category: 'widget', summary: 'Setting item: title and description on the left, control on the right; grouped cards separate automatically.', sourcePaths: ['shared/ui/setting-row.tsx'], Demo: SettingRowDemo },
-  { slug: 'icon', name: 'Icon', category: 'widget', summary: 'Stroke icons on a 24px grid; color follows currentColor.', sourcePaths: ['shared/ui/icon.tsx'], Demo: IconDemo },
-  { slug: 'brand', name: 'Brand', category: 'widget', summary: 'Mu family wordmark: solid Mu, muted product name.', sourcePaths: ['shared/ui/brand.tsx'], Demo: BrandDemo },
 
   { slug: 'browse-page', name: 'Browse Page', category: 'page', summary: 'Browse shell with top bar, sidebar and card grid; the sidebar becomes a bottom tab bar when the container narrows.', sourcePaths: ['page/browse/browse-layout.tsx', 'shared/ui/page-header.tsx'], Demo: BrowsePageDemo },
   { slug: 'login-page', name: 'Login Page', category: 'page', summary: 'Brand header + centered single-card form.', sourcePaths: ['page/login/login-layout.tsx'], Demo: LoginPageDemo },

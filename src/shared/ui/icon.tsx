@@ -42,8 +42,6 @@ const ICON_PATHS = {
 
 export type IconName = keyof typeof ICON_PATHS;
 
-export const ICON_NAMES = Object.keys(ICON_PATHS) as IconName[];
-
 interface IconProps {
   name: IconName;
   className?: string;

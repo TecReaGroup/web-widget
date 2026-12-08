@@ -42,7 +42,7 @@ export function iconControlClass(tone: ControlTone, size: ControlSize): string {
 }
 
 /** Sidebar destination; the selected look is driven by `aria-current` so semantics and visuals never drift apart. */
-export const NAV_ITEM_CLASS = 'flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-control px-3 text-sm whitespace-nowrap text-fg-muted transition-colors pointer-coarse:min-h-11 [&:not([aria-current])]:hover:bg-hover [&:not([aria-current])]:hover:text-fg aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-on-accent';
+export const NAV_ITEM_CLASS = 'flex h-9 w-full shrink-0 cursor-pointer items-center gap-3 rounded-control px-3 text-sm whitespace-nowrap text-fg-muted transition-colors pointer-coarse:min-h-11 [&:not([aria-current])]:hover:bg-fg/3 [&:not([aria-current])]:hover:text-fg aria-[current=page]:font-medium aria-[current=page]:text-fg aria-[current=page]:ring-1 aria-[current=page]:ring-line-strong aria-[current=page]:shadow-rest aria-[current=page]:ring-inset';
 
 /** Floating panel for dropdown menus and listboxes; callers add position and padding. */
 export const MENU_SURFACE_CLASS = 'rounded-card border border-line bg-surface shadow-overlay [--scrollbar-inset:var(--radius-card)]';

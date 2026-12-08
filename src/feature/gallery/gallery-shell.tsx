@@ -3,7 +3,6 @@ import { ThemeSwitch } from '../theme/theme-switch';
 import { Brand } from '../../shared/ui/brand';
 import { IconButton } from '../../shared/ui/button';
 import { Icon } from '../../shared/ui/icon';
-import { TEXT_ROLE } from '../../shared/ui/text-class';
 import { useScrollbar } from '../../shared/ui/use-scrollbar';
 import { GallerySidebar } from './gallery-sidebar';
 import { SHOWCASES } from './showcase-registry';
@@ -28,7 +27,6 @@ export function GalleryShell() {
         <a href={showcaseHref(SHOWCASES[0].slug)} className="rounded-control">
           <Brand productName=" UI" />
         </a>
-        <span className={`hidden sm:inline ${TEXT_ROLE.meta}`}>{SHOWCASES.length} entries</span>
         <div className="ml-auto">
           <ThemeSwitch />
         </div>
