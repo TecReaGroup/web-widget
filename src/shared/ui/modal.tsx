@@ -104,11 +104,11 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
 }
 
 /**
- * Dialog footer: cancel on the left, confirm on the right. Expects a 1rem gap above it from its parent.
+ * Dialog footer: cancel pinned bottom-left, confirm pinned bottom-right. Expects a 1rem gap above it from its parent.
  * On phones the buttons split the sheet width so both are easy thumb targets.
  */
 export function ModalActions({ children }: { children: ReactNode }) {
-  return <div className="flex justify-end gap-2 pt-2 max-sm:*:flex-1">{children}</div>;
+  return <div className="flex justify-between gap-2 pt-2 max-sm:*:flex-1">{children}</div>;
 }
 
 interface ConfirmDialogProps {
